@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* ===================================
+   Light Theme
+   =================================== */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 4%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 4%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 4%;
+
+    /* Primary = PINK Gradient */
+    /* Trick: ShadCN primary color → solid, but we fake gradient using background */
+    --primary: 330 90% 65%; /* Base Pink (for borders, rings) */
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary = Soft Purple */
+    --secondary: 260 70% 92%;
+    --secondary-foreground: 260 30% 25%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 330 90% 60%;
+
+    --radius: 0.5rem;
+  }
+
+  /* ===================================
+     Dark Theme
+     =================================== */
+  .dark {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 4%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 4%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Pink (Dark) */
+    --primary: 330 90% 70%;
+    --primary-foreground: 0 0% 8%;
+
+    /* Purple (Dark) */
+    --secondary: 260 50% 25%;
+    --secondary-foreground: 260 80% 95%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 0 0% 15%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 60% 30%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 330 90% 60%;
+  }
+}
+
+/* ===================================
+   Apply Global Styles
+   =================================== */
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ===================================
+   Make ALL Buttons Gradient Automatically
+   =================================== */
+@layer components {
+  .btn,
+  .shadcn-button,
+  .btn-primary,
+  .bg-primary {
+    background: linear-gradient(to right, #ec4899, #d946ef) !important;
+    color: white !important;
+    border: none !important;
+  }
+
+  .btn:hover,
+  button:hover,
+  .shadcn-button:hover,
+  .btn-primary:hover,
+  .bg-primary:hover {
+    filter: brightness(1.1); /* Thumbs up effect on hover */
+  }
+}
+
+
+
+/* Remove background, shadow and border */
+.emojiPickerOverride .EmojiPickerReact {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* Inner sections transparent */
+.emojiPickerOverride .EmojiPickerReact .epr-body,
+.emojiPickerOverride .EmojiPickerReact .epr-search-container,
+.emojiPickerOverride .EmojiPickerReact .epr-emoji-category-label {
+  background: transparent !important;
+}
+
+/* Hover এর সময় কাস্টম ব্যাকগ্রাউন্ড */
+.emojiPickerOverride .EmojiPickerReact .epr-emoji:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-radius: 6px !important;
+}
